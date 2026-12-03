@@ -1,0 +1,21 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FINAL PROJECT{% endblock %}</title>
+    <link href="{% static 'project_final/styles.css' %}" rel="stylesheet">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-text">
+            <a href="{% url 'menu' %}" class="items">Menu</a>
+            <a href="{% url 'chat' %}" class="items">Chat</a>
+            <a href="{% url 'creditos' %}" class="items">Créditos</a>
+            <a href="{% url 'instrucoes' %}" class="items">Instruções</a>
+        </div>
+    </div>
+    {% block content %}{% endblock %}
+    {% block scripts %}{% endblock %}
+</body>
+</html>

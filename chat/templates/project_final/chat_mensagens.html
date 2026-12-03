@@ -1,0 +1,18 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    {% if ativa %}<meta http-equiv="refresh" content="2">{% endif %}
+    <title>Mensagens</title>
+    <link href="{% static 'project_final/styles.css' %}" rel="stylesheet">
+    <style>
+        html, body { background-color: rgb(30, 30, 30); }
+        body { margin: 0; padding: 15px 20px; }
+    </style>
+</head>
+<body class="log-frame">
+    {% if fim %}<div class="msg servidor">{{ fim }}</div>{% endif %}
+    {% for texto, tipo in linhas %}<div class="msg {{ tipo }}">{{ texto }}</div>
+    {% endfor %}
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends "project_final/base.html" %}
+
+{% block title %}Chat · FINAL PROJECT{% endblock %}
+
+{% block content %}
+    <div class="navbar">
+        <div class="navbar-text chat-panel">
+            <h1 class="h1-light">Chat</h1>
+
+            {% if sala %}
+            <!-- Sala de chat: a moldura recarrega-se sozinha a cada 2 segundos -->
+            <p class="chat-dica">Ligado como <strong>{{ nome }}</strong>. As mensagens mais recentes aparecem em cima.</p>
+            <iframe class="chat-frame" src="{% url 'chat_mensagens' %}" title="Mensagens do chat"></iframe>
+            <form method="post" action="{% url 'chat_enviar' %}" class="chat-form">
+                {% csrf_token %}
+                <input name="mensagem" type="text" maxlength="{{ max_msg }}" placeholder="Mensagem, @utilizador msg, #grupo msg ou /ajuda" autocomplete="off" autofocus required>
+                <button class="btn" type="submit">Enviar</button>
+                <button class="btn" type="submit" formaction="{% url 'chat_sair' %}" formnovalidate>Sair</button>
+            </form>
+            <p class="chat-dica">Dados pessoais (email, telefone, IP, data de nascimento, cartão, nome completo) são bloqueados.</p>
+            {% else %}
+            <!-- Entrada: escolher nome de utilizador -->
+            <form method="post" action="{% url 'chat' %}" class="chat-form">
+                {% csrf_token %}
+                <input name="nome" type="text" maxlength="20" placeholder="Nome de utilizador (2-20 caracteres, sem espaços)" autocomplete="off" autofocus required>
+                <button class="btn" type="submit">Entrar</button>
+            </form>
+            <p class="chat-erro">{{ erro }}</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

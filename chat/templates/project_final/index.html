@@ -1,0 +1,27 @@
+{% extends "project_final/base.html" %}
+
+{% block title %}Menu · FINAL PROJECT{% endblock %}
+
+{% block content %}
+    <div class="navbar">
+        <div class="navbar-text panel">
+            <h1 class="h1-light">ChatGDPR</h1>
+            <p class="lead">Chat TCP com triagem de dados pessoais e engenharia social.</p>
+        </div>
+    </div>
+
+    <div class="cards">
+        <a class="card" href="{% url 'chat' %}">
+            <h2>Chat</h2>
+            <p>Entra na sala, escolhe um nome e conversa em público, em privado ou em grupos.</p>
+        </a>
+        <a class="card" href="{% url 'instrucoes' %}">
+            <h2>Instruções</h2>
+            <p>Como arrancar o servidor, usar os comandos e que dados são bloqueados.</p>
+        </a>
+        <a class="card" href="{% url 'creditos' %}">
+            <h2>Créditos</h2>
+            <p>Quem desenvolveu o projeto e as tecnologias usadas.</p>
+        </a>
+    </div>
+{% endblock %}

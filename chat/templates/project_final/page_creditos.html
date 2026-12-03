@@ -1,0 +1,23 @@
+{% extends "project_final/base.html" %}
+{% load static %}
+
+{% block title %}Créditos · FINAL PROJECT{% endblock %}
+
+{% block content %}
+    <div class="div_classic">
+        <div>
+            <h1>{{ credits_title }}</h1>
+            <ul>
+                {% for linha in creditos %}
+                <li class="Ctopics">{{ linha }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+    <br><br>
+    <div style="padding:10px;display: flex;">
+        <div class="img_credits" style="width: 800px;height: 400px;background-image: url('{% static 'project_final/assets/chatTCP2.webp' %}');"></div>
+        <div class="img_credits" style="margin-left: 10%;width: 800px;height: 400px;background-image: url('{% static 'project_final/assets/115100960-1a2f9400-9f5e-11eb-89cf-a36548631d5e.webp' %}');"></div>
+    </div>
+{% endblock %}
