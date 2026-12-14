@@ -1,18 +1,15 @@
 {% extends "project_final/base.html" %}
 
-{% block title %}Instruções · FINAL PROJECT{% endblock %}
+{% block title %}Instruções · CHAT TCP{% endblock %}
 
 {% block content %}
-    <div class="navbar">
-        <div class="navbar-text">
-            <div>
-                <h1 class="h1-light">{{ intrucoes_title }}</h1>
-                <ul>
-                    {% for linha in instrucoes %}
-                    <li class="Itopics">{{ linha }}</li>
-                    {% endfor %}
-                </ul>
-            </div>
-        </div>
-    </div>
+    <section class="pagina">
+        <h1>{{ intrucoes_title }}</h1>
+        <ol class="passos">
+            {% for linha in instrucoes %}
+            <li>{{ linha }}</li>
+            {% endfor %}
+        </ol>
+        <a class="botao" href="{% url 'chat' %}">Entrar no chat</a>
+    </section>
 {% endblock %}

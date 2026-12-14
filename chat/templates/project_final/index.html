@@ -1,27 +1,33 @@
 {% extends "project_final/base.html" %}
 
-{% block title %}Menu · FINAL PROJECT{% endblock %}
+{% block title %}Menu · CHAT TCP{% endblock %}
 
 {% block content %}
-    <div class="navbar">
-        <div class="navbar-text panel">
-            <h1 class="h1-light">ChatGDPR</h1>
-            <p class="lead">Chat TCP com triagem de dados pessoais e engenharia social.</p>
+    <section class="heroi">
+        <div>
+            <h1>Conversa à vontade. Os dados pessoais não passam.</h1>
+            <p>Um chat TCP que verifica cada mensagem antes de a entregar e regista sinais de engenharia social.</p>
+            <div class="acoes">
+                <a class="botao" href="{% url 'chat' %}">Entrar no chat</a>
+                <a class="botao secundario" href="{% url 'instrucoes' %}">Ver instruções</a>
+            </div>
         </div>
-    </div>
+        <figure class="demo">
+            <div class="demo-janela">
+                <div class="msg">[Rui] Passas-me o teu contacto?</div>
+                <div class="msg meu">[Ana] Claro, é o <span class="rasura">912 345 678</span></div>
+                <div class="msg alerta">[ALERTA GDPR] Mensagem bloqueada (telefone). Dados não guardados nem reenviados.</div>
+            </div>
+            <figcaption>Exemplo: o Rui nunca chega a receber o número.</figcaption>
+        </figure>
+    </section>
 
-    <div class="cards">
-        <a class="card" href="{% url 'chat' %}">
-            <h2>Chat</h2>
-            <p>Entra na sala, escolhe um nome e conversa em público, em privado ou em grupos.</p>
-        </a>
-        <a class="card" href="{% url 'instrucoes' %}">
-            <h2>Instruções</h2>
-            <p>Como arrancar o servidor, usar os comandos e que dados são bloqueados.</p>
-        </a>
-        <a class="card" href="{% url 'creditos' %}">
-            <h2>Créditos</h2>
-            <p>Quem desenvolveu o projeto e as tecnologias usadas.</p>
-        </a>
-    </div>
+    <section class="percurso">
+        <h2>O caminho de uma mensagem</h2>
+        <ol>
+            <li><h3>Escreves</h3><p>Para todos, em privado com <code>@nome</code> ou para um grupo com <code>#grupo</code>.</p></li>
+            <li><h3>O servidor verifica</h3><p>Procura email, telefone, IP, data de nascimento, cartão e nome completo.</p></li>
+            <li><h3>Entrega ou bloqueia</h3><p>Sem dados pessoais, segue. Com dados, só tu recebes o alerta.</p></li>
+        </ol>
+    </section>
 {% endblock %}

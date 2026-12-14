@@ -2,17 +2,19 @@
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
     {% if ativa %}<meta http-equiv="refresh" content="2">{% endif %}
     <title>Mensagens</title>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
     <link href="{% static 'project_final/styles.css' %}" rel="stylesheet">
-    <style>
-        html, body { background-color: rgb(30, 30, 30); }
-        body { margin: 0; padding: 15px 20px; }
-    </style>
 </head>
 <body class="log-frame">
-    {% if fim %}<div class="msg servidor">{{ fim }}</div>{% endif %}
-    {% for texto, tipo in linhas %}<div class="msg {{ tipo }}">{{ texto }}</div>
-    {% endfor %}
+    <!-- column-reverse: a mensagem mais recente (primeira da lista) fica em baixo -->
+    <div class="log">
+        {% if fim %}<div class="msg servidor">{{ fim }} <a href="{% url 'chat' %}" target="_top">Voltar</a></div>{% endif %}
+        {% for texto, tipo in linhas %}<div class="msg {{ tipo }}">{{ texto }}</div>
+        {% endfor %}
+    </div>
 </body>
 </html>

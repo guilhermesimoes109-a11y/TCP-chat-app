@@ -1,32 +1,73 @@
 {% extends "project_final/base.html" %}
 
-{% block title %}Chat · FINAL PROJECT{% endblock %}
+{% block title %}Chat · CHAT TCP{% endblock %}
+{% block body_class %}pagina-chat{% endblock %}
 
 {% block content %}
-    <div class="navbar">
-        <div class="navbar-text chat-panel">
-            <h1 class="h1-light">Chat</h1>
+{% if sala %}
+    <div class="sala">
+        <section class="janela" aria-label="Sala de chat">
+            <div class="estado">
+                <span class="avatar" aria-hidden="true">{{ nome|slice:":1"|upper }}</span>
+                <span class="quem"><strong>{{ nome }}</strong><small><span class="ponto"></span>Ligado</small></span>
+                <form method="post" action="{% url 'chat_sair' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="s" value="{{ token }}">
+                    <button class="sair" type="submit">Sair</button>
+                </form>
+            </div>
 
-            {% if sala %}
-            <!-- Sala de chat: a moldura recarrega-se sozinha a cada 2 segundos -->
-            <p class="chat-dica">Ligado como <strong>{{ nome }}</strong>. As mensagens mais recentes aparecem em cima.</p>
-            <iframe class="chat-frame" src="{% url 'chat_mensagens' %}" title="Mensagens do chat"></iframe>
-            <form method="post" action="{% url 'chat_enviar' %}" class="chat-form">
-                {% csrf_token %}
-                <input name="mensagem" type="text" maxlength="{{ max_msg }}" placeholder="Mensagem, @utilizador msg, #grupo msg ou /ajuda" autocomplete="off" autofocus required>
-                <button class="btn" type="submit">Enviar</button>
-                <button class="btn" type="submit" formaction="{% url 'chat_sair' %}" formnovalidate>Sair</button>
-            </form>
-            <p class="chat-dica">Dados pessoais (email, telefone, IP, data de nascimento, cartão, nome completo) são bloqueados.</p>
-            {% else %}
-            <!-- Entrada: escolher nome de utilizador -->
-            <form method="post" action="{% url 'chat' %}" class="chat-form">
-                {% csrf_token %}
-                <input name="nome" type="text" maxlength="20" placeholder="Nome de utilizador (2-20 caracteres, sem espaços)" autocomplete="off" autofocus required>
-                <button class="btn" type="submit">Entrar</button>
-            </form>
-            <p class="chat-erro">{{ erro }}</p>
-            {% endif %}
-        </div>
+            <!-- A moldura recarrega-se sozinha a cada 2 segundos -->
+            <iframe class="chat-frame" src="{% url 'chat_mensagens' %}?s={{ token }}" title="Mensagens do chat"></iframe>
+
+            <div class="compositor">
+                <details class="mais">
+                    <summary class="icone" aria-label="Comandos" title="Comandos">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    </summary>
+                    <form class="mais-menu" method="post" action="{% url 'chat_enviar' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="s" value="{{ token }}">
+                        <button type="submit" name="mensagem" value="/utilizadores">Quem está online</button>
+                        <button type="submit" name="mensagem" value="/grupos">Ver grupos</button>
+                        <button type="submit" name="mensagem" value="/ajuda">Ajuda</button>
+                    </form>
+                </details>
+                <form class="escrever" method="post" action="{% url 'chat_enviar' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="s" value="{{ token }}">
+                    <input name="mensagem" type="text" maxlength="{{ max_msg }}" placeholder="Escreve uma mensagem" aria-label="Mensagem" autocomplete="off" autofocus required>
+                    <button class="enviar" type="submit" aria-label="Enviar" title="Enviar">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <aside class="guia">
+            <h2>Como falar</h2>
+            <dl>
+                <dt><code>olá</code></dt><dd>Para todos</dd>
+                <dt><code>@nome olá</code></dt><dd>Só para uma pessoa</dd>
+                <dt><code>/grupo criar nome</code></dt><dd>Criar um grupo</dd>
+                <dt><code>/grupo entrar nome</code></dt><dd>Entrar num grupo</dd>
+                <dt><code>#nome olá</code></dt><dd>Falar no grupo</dd>
+            </dl>
+            <h2>O que é bloqueado</h2>
+            <p>Email, telefone, IP, data de nascimento, cartão e nome completo.</p>
+        </aside>
     </div>
+{% else %}
+    <div class="entrada">
+        <form class="bilhete" method="post" action="{% url 'chat' %}">
+            {% csrf_token %}
+            <h1>Como te queres chamar?</h1>
+            <label for="nome">Nome de utilizador</label>
+            <input id="nome" name="nome" type="text" minlength="2" maxlength="20" autocomplete="off" autofocus required>
+            <p class="nota">2 a 20 caracteres, sem espaços nem dados pessoais.</p>
+            {% if erro %}<p class="chat-erro" role="alert">{{ erro }}</p>{% endif %}
+            <button class="botao" type="submit">Entrar no chat</button>
+        </form>
+    </div>
+{% endif %}
 {% endblock %}

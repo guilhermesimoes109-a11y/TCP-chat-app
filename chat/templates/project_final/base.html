@@ -3,19 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}FINAL PROJECT{% endblock %}</title>
+    <meta name="color-scheme" content="light">
+    <title>{% block title %}CHAT TCP{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
     <link href="{% static 'project_final/styles.css' %}" rel="stylesheet">
 </head>
-<body>
-    <div class="navbar">
-        <div class="navbar-text">
-            <a href="{% url 'menu' %}" class="items">Menu</a>
-            <a href="{% url 'chat' %}" class="items">Chat</a>
-            <a href="{% url 'creditos' %}" class="items">Créditos</a>
-            <a href="{% url 'instrucoes' %}" class="items">Instruções</a>
-        </div>
-    </div>
-    {% block content %}{% endblock %}
-    {% block scripts %}{% endblock %}
+<body class="{% block body_class %}{% endblock %}">
+    {% with pagina=request.resolver_match.url_name %}
+    <header class="topo">
+        <a class="marca" href="{% url 'menu' %}"><span class="selo" aria-hidden="true"></span>CHAT TCP</a>
+        <nav aria-label="Principal">
+            <a href="{% url 'menu' %}"{% if pagina == 'menu' %} aria-current="page"{% endif %}>Menu</a>
+            <a href="{% url 'chat' %}"{% if pagina == 'chat' %} aria-current="page"{% endif %}>Chat</a>
+            <a href="{% url 'instrucoes' %}"{% if pagina == 'instrucoes' %} aria-current="page"{% endif %}>Instruções</a>
+            <a href="{% url 'creditos' %}"{% if pagina == 'creditos' %} aria-current="page"{% endif %}>Créditos</a>
+        </nav>
+    </header>
+    {% endwith %}
+    <main>{% block content %}{% endblock %}</main>
 </body>
 </html>
