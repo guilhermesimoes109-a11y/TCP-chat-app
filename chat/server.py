@@ -49,7 +49,6 @@ class Servidor:
 #___________________
 #Registar vai buscar o nome do user e verifica todos os seus parametros
     def registar(self, conn, nome):
-        """Regista o nome. Devolve uma mensagem de erro ou None."""
         if not re.fullmatch(r"[\w.-]{2,20}", nome):
             return "Nome inválido (2-20 caracteres: letras, números, '.', '_' ou '-', sem espaços)."
         if nome.lower() in RESERVADOS:
