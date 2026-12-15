@@ -2,10 +2,12 @@
 import re
 from itertools import dropwhile
 
+
 _PALAVRA = r"[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+"
 _NOME_RE = re.compile(rf"(?<!\w){_PALAVRA}(?:(?:\s+(?:da|de|do|das|dos))?\s+{_PALAVRA})+")
 # Palavras que costumam vir com maiúscula mas não são nomes.
-IGNORAR_NOMES = set("bom boa feliz muito obrigado obrigada olá ola até ate viva caro cara estimado estimada bem".split())
+#_____________________________
+#Dicionarios com os regex
 PADROES_GDPR = {
     "email": r"(?<![\w.%+-])[\w.%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}",
     "telefone": r"(?<!\d)(?:\+351[\s.-]?)?(?:9[1236]\d|2\d{2})[\s.-]?\d{3}[\s.-]?\d{3}(?!\d)",
@@ -27,18 +29,12 @@ def luhn_valido(numero):
     return 13 <= len(digitos) <= 19 and soma % 10 == 0
 
 
-def _e_nome(excerto):
-    palavras = dropwhile(lambda p: p.lower() in IGNORAR_NOMES, excerto.split())
-    return sum(p[0].isupper() for p in palavras) >= 2
-
 
 def analisar_texto(texto):
     """Devolve (dados_pessoais, sinais_de_engenharia_social)."""
     dados = [tipo for tipo, padrao in PADROES_GDPR.items() if re.search(padrao, texto)]
     if any(map(luhn_valido, _CARTAO_RE.findall(texto))):
         dados.append("cartao_credito")
-    if any(map(_e_nome, _NOME_RE.findall(texto))):
-        dados.append("nome_completo")
     sinais = [p for p in PALAVRAS_SOCIAIS if re.search(rf"(?<!\w){re.escape(p)}(?!\w)", texto, re.IGNORECASE)]
     if len(dados) >= 2:
         sinais.append("excesso_dados_pessoais")

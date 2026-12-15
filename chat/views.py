@@ -38,7 +38,7 @@ def instrucoes(request):
 
 
 class Sessao:
-    """Ligação TCP de um browser ao servidor de chat."""
+    
 
     def __init__(self, sock, ficheiro, nome, boas_vindas):
         self.sock, self.nome, self.ativa, self.visto = sock, nome, True, time.monotonic()

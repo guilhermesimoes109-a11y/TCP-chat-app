@@ -11,7 +11,7 @@ LOG_FILE = Path(__file__).resolve().parent.parent / "chat_seguranca.log"
 logger = logging.getLogger("chat_gdpr")
 logger.addHandler(logging.NullHandler())  # silencioso até configurar_logging()
 
-
+#Basicamente a configuracao do ficheiro log que regista tudo o que e feito na nossa webapplication
 def configurar_logging():
     if any(isinstance(h, logging.FileHandler) for h in logger.handlers):
         return logger
